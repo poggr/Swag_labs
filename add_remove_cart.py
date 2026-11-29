@@ -4,17 +4,14 @@ from selenium.webdriver.common.by import By
 from login_function import login
 import time
 
-driver = webdriver.Chrome()
+driver = webdriver.Firefox()
 
 driver.maximize_window()
 
 login(driver)
-
-url ="https://www.saucedemo.com/inventory.html"
-driver.get(url)
 driver.implicitly_wait(20)
 
-driver.find_element(By.XPATH, '//*[@id="item_4_title_link"]/div').click()
+driver.find_element(By.XPATH,"//div[@data-test='inventory-item-name' and text()='Sauce Labs Backpack']").click()
 time.sleep(1)
 driver.find_element(By.ID, "add-to-cart").click()
 time.sleep(2)
@@ -31,7 +28,7 @@ time.sleep(1)
 driver.find_element(By.XPATH, "//button[@id='remove-sauce-labs-bike-light']").click()
 time.sleep(1)
 
-driver.find_element(By.XPATH, '//*[@id="item_4_title_link"]/div').click()
+driver.find_element(By.XPATH, "//div[@data-test='inventory-item-name' and text()='Sauce Labs Backpack']").click()
 time.sleep(1)
 driver.find_element(By.XPATH, "//button[@name='remove']").click()
 time.sleep(2)

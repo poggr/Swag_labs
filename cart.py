@@ -11,9 +11,6 @@ driver = webdriver.Edge()
 driver.maximize_window()
 
 login(driver)
-
-url ="https://www.saucedemo.com/inventory.html"
-driver.get(url)
 driver.implicitly_wait(20)
 
 
@@ -26,7 +23,7 @@ time.sleep(1)
 driver.find_element(By.XPATH, "//button[@id='add-to-cart-sauce-labs-bolt-t-shirt']").click()
 time.sleep(1)
 
-driver.find_element(By.XPATH, "//a[@aria-label='Cart, 3 items']").click()
+driver.find_element(By.XPATH, "//a[@class='shopping_cart_link']").click()
 time.sleep(1)
 
 driver.execute_script("window.scrollTo(0,document.body.scrollHeight);") #(x,y) Yaxis for vertical scroll
@@ -38,7 +35,7 @@ time.sleep(1)
 driver.execute_script("window.scrollTo(0,0)") #to scroll to top
 time.sleep(2)
 
-driver.find_element(By.XPATH, "//a[@aria-label='Cart, 3 items']").click()
+driver.find_element(By.XPATH, "//a[@class='shopping_cart_link']").click()
 time.sleep(1)
 
 driver.find_element(By.XPATH, "//button[@id='remove-sauce-labs-bolt-t-shirt']").click()

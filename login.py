@@ -28,7 +28,6 @@ time.sleep(2)
 password.send_keys("secret_sauce")
 time.sleep(1)
 
-login_button.screenshot("Login_button.png")
 login_button.click()
 time.sleep(2)
 

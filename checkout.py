@@ -8,9 +8,6 @@ driver = webdriver.Edge()
 driver.maximize_window()
 
 login(driver)
-
-url = "https://www.saucedemo.com/inventory.html"
-driver.get(url)
 driver.implicitly_wait(20)
 
 # Adding items to cart

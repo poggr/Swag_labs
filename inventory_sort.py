@@ -2,17 +2,14 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
-from login import login
+from login_function import login
 import time
 
-driver = webdriver.Chrome()
+driver = webdriver.Firefox()
 
 driver.maximize_window()
 
 login(driver)
-
-url ="https://www.saucedemo.com/inventory.html"
-driver.get(url)
 driver.implicitly_wait(20)
 # time.sleep(2)
 
@@ -30,5 +27,7 @@ time.sleep(1)
 Select(driver.find_element(By.XPATH, "//select[@aria-label='Sort products']")).select_by_value("az")
 time.sleep(2)
 
+assert driver.current_url == "https://www.saucedemo.com/inventory.html", "Not on inventory page"
+print("Successfully navigated to inventory page")
 
 driver.quit()
